@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "LLM Web Search",
+    "description": "Send query to backend and open web search",
+    "version": "1.0",
+    "permissions": [
+        "tabs",
+        "scripting",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "http://127.0.0.1:8170/*"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "commands": {
+        "search-with-llm": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+S"
+            },
+            "description": "Search selected text with LLM"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "chatbot/chat_content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
